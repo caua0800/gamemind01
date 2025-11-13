@@ -1,0 +1,204 @@
+/* ==========================================================
+   🔥 TEMA CYBERPUNK ULTRA – Assitente Gamer
+   Criado especialmente para Cauã e Rafael Clademir 😎
+   ========================================================== */
+
+:root {
+    --pink-neon: #ff00ff;
+    --cyan-neon: #00eaff;
+    --yellow-neon: #ffe600;
+    --dark-1: #050009;
+    --dark-2: #0a0013;
+    --dark-3: #0f001c;
+
+    --text-light: #f2f2f2;
+    --text-dim: #b8b8b8;
+
+    --radius: 18px;
+    --transition: 0.25s ease;
+}
+
+/* ===== FUNDO CYBERPUNK ===== */
+body {
+    background: linear-gradient(
+        135deg,
+        #12001f,
+        #0b0021,
+        #13011a,
+        #1a0030
+    );
+    background-size: 300% 300%;
+    animation: cyberBackground 14s ease infinite;
+
+    font-family: "Orbitron", sans-serif;
+    color: var(--text-light);
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+@keyframes cyberBackground {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===== PARTÍCULAS CYBER ===== */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+        radial-gradient(circle, rgba(255,0,255,0.08) 1px, transparent 1px),
+        radial-gradient(circle, rgba(0,224,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px, 60px 60px;
+    animation: particles 10s linear infinite;
+    opacity: 0.7;
+}
+
+@keyframes particles {
+    0% { transform: translateY(0px); }
+    100% { transform: translateY(-80px); }
+}
+
+/* ===== CONTAINER PRINCIPAL ===== */
+.container {
+    background: rgba(10, 0, 25, 0.75);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: var(--radius);
+    width: 100%;
+    max-width: 950px;
+
+    border: 2px solid rgba(255, 0, 255, 0.3);
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.6),
+                0 0 45px rgba(0, 234, 255, 0.4);
+
+    animation: containerGlow 4s infinite alternate;
+}
+
+@keyframes containerGlow {
+    0% { box-shadow: 0 0 30px rgba(255,0,255,0.4); }
+    100% { box-shadow: 0 0 50px rgba(0,255,255,0.4); }
+}
+
+/* ===== TÍTULO PRINCIPAL ===== */
+h1 {
+    text-align: center;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+    text-shadow:
+        0 0 10px var(--pink-neon),
+        0 0 20px var(--cyan-neon);
+}
+
+/* ===== AUTORES ===== */
+h2 {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--yellow-neon);
+    margin-bottom: 20px;
+    text-shadow: 0 0 8px var(--yellow-neon);
+}
+
+/* ===== LABEL ===== */
+label {
+    font-size: 1.1rem;
+    color: var(--cyan-neon);
+    margin-bottom: 8px;
+    display: block;
+    font-weight: bold;
+}
+
+/* ===== TEXTAREA ===== */
+#pergunta {
+    width: 100%;
+    height: 150px;
+    background: rgba(255, 0, 255, 0.07);
+    border: 2px solid rgba(255, 0, 255, 0.4);
+    border-radius: var(--radius);
+
+    color: var(--text-light);
+    padding: 12px;
+    font-size: 1rem;
+    resize: vertical;
+
+    box-shadow: 0 0 15px rgba(255, 0, 255, 0.3);
+    outline: none;
+    transition: var(--transition);
+}
+
+#pergunta:focus {
+    border-color: var(--cyan-neon);
+    box-shadow: 0 0 20px var(--cyan-neon);
+}
+
+/* ===== BOTÃO DE ENVIAR ===== */
+#enviar-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 14px;
+    font-size: 1.1rem;
+    font-weight: bold;
+
+    background: linear-gradient(90deg, var(--pink-neon), var(--cyan-neon));
+    border: none;
+    border-radius: var(--radius);
+    cursor: pointer;
+
+    color: #000;
+    text-shadow: 0 0 10px #fff;
+
+    box-shadow: 0 0 20px var(--pink-neon);
+    transition: var(--transition);
+}
+
+#enviar-btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 0 30px var(--cyan-neon);
+}
+
+#enviar-btn:active {
+    transform: scale(0.98);
+}
+
+/* ===== ÁREA DA RESPOSTA ===== */
+#resposta-container {
+    margin-top: 25px;
+    padding: 20px;
+
+    border-radius: var(--radius);
+    background: rgba(0, 0, 0, 0.45);
+
+    border: 2px solid var(--cyan-neon);
+    box-shadow: 0 0 18px var(--cyan-neon);
+}
+
+#resposta-container h2 {
+    color: var(--pink-neon);
+    text-shadow: 0 0 12px var(--pink-neon);
+}
+
+#resposta-texto {
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin-top: 10px;
+}
+
+/* ===== SCROLLBAR CYBERPUNK ===== */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(var(--pink-neon), var(--cyan-neon));
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a0030;
+}
